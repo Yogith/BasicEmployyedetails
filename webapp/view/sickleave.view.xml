@@ -1,0 +1,77 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    xmlns:core="sap.ui.core"
+    displayBlock="true"
+    controllerName="employee.controller.sickleave">
+
+    <m:Page title="Leave Request">
+        <m:content>
+            <m:VBox class="sapUiSmallMargin" renderType="Bare">
+
+                <!-- Reason Type Dropdown -->
+                <m:HBox class="sapUiSmallMarginTop " >
+                    <m:Title text="Reason Type:" width="7rem"/>
+                    <m:Select id="idReasonType" width="15%">
+                    <m:layoutData>
+            <m:FlexItemData growFactor="1" />
+        </m:layoutData>
+                        <m:items>
+                            <core:Item key="SL" text="Sick Leave"/>
+                            <core:Item key="CL" text="Casual Leave"/>
+                            <core:Item key="PL" text="Privilege Leave"/>
+                            <core:Item key="VL" text="Vacation"/>
+                        </m:items>
+                    </m:Select>
+                </m:HBox>
+
+                <!-- Reason Text -->
+
+                <!-- From Date -->
+                <m:HBox class="sapUiSmallMarginTop">
+                    <m:Title text="From Date:" width="6rem"/>
+                    <m:DatePicker id="idFromDate" width="100%"/>
+                </m:HBox>
+
+                <!-- To Date -->
+                <m:HBox class="sapUiSmallMarginTop">
+                    <m:Title text="To Date:" width="6rem"/>
+                    <m:DatePicker id="idToDate" width="100%"/>
+                </m:HBox>
+
+                <!-- Session Dropdown -->
+                <m:HBox class="sapUiSmallMarginTop">
+                    <m:Title text="Session:" width="6rem"/>
+                    <m:Select id="idSession" width="10%">
+                    <m:layoutData>
+            <m:FlexItemData growFactor="1" />
+        </m:layoutData>
+                        <m:items>
+                            <core:Item key="FD" text="Full Day"/>
+                            <core:Item key="AM" text="Morning Half"/>
+                            <core:Item key="PM" text="Afternoon Half"/>
+                        </m:items>
+                    </m:Select>
+                </m:HBox>
+
+            </m:VBox>
+            <!-- Reason Text -->
+                <m:TextArea 
+                    id="idReason"
+                    placeholder="Enter details (e.g. fever, personal work)"
+                    rows="3"
+                    width="50%" />
+        </m:content>
+
+        <!-- Footer with centered buttons -->
+        <m:footer>
+            <m:Bar>
+                <m:contentMiddle>
+                    <m:Button text="Submit" type="Emphasized" press=".onSubmit"/>
+                    <m:Button text="Cancel" class="sapUiSmallMarginBegin" press=".onCancel"/>
+                </m:contentMiddle>
+            </m:Bar>
+        </m:footer>
+
+    </m:Page>
+</mvc:View>
